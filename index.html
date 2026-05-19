@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Redirect Demo</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    button {
+      width: 200px;
+      margin: 10px;
+      padding: 14px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .auto {
+      background-color: #ff9500;
+      color: white;
+    }
+
+    .manual {
+      background-color: #007aff;
+      color: white;
+    }
+
+    .countdown {
+      margin-top: 10px;
+      color: #666;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>เลือกการกลับหน้าหลัก</h2>
+
+  <button class="auto" onclick="startAutoRedirect()">
+    Auto (5 วิ)
+  </button>
+
+  <button class="manual" onclick="goHome()">
+    Manual (ทันที)
+  </button>
+
+  <div id="countdown" class="countdown"></div>
+</div>
+
+<script>
+  const successcallbackUrl = "https://tidlor.com/lifeins/success";
+  const failedcallbackUrl = "https://tidlor.com/lifeins/failed";
+  let timerInterval;
+  let seconds = 5;
+  let started = false;
+
+  function startAutoRedirect() {
+    if (started) return; // กันกดซ้ำ
+    started = true;
+
+    document.getElementById("countdown").innerText = `กำลัง redirect ใน ${seconds} วินาที`;
+
+    timerInterval = setInterval(() => {
+      seconds--;
+      document.getElementById("countdown").innerText = `กำลัง redirect ใน ${seconds} วินาที`;
+
+      if (seconds <= 0) {
+        clearInterval(timerInterval);
+        redirect();
+      }
+    }, 1000);
+  }
+
+  function goHome() {
+    redirect();
+  }
+
+
+function goHome() {
+    redirectfailed();
+  }
+  
+  function redirect() {
+    const payload = {
+      status: "success",
+      action: "go_home",
+      timestamp: Date.now()
+    };
+
+    const params = new URLSearchParams(payload).toString();
+    window.location.href = `${successcallbackUrl}`;
+	//?${params}
+  }
+  
+    function redirectfailed() {
+    const payload = {
+      status: "success",
+      action: "go_home",
+      timestamp: Date.now()
+    };
+
+   // const params = new URLSearchParams(payload).toString();
+    window.location.href = `${failedcallbackUrl}`;
+  }
+</script>
+
+</body>
+</html>
